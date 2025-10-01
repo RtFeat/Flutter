@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:ispect/ispect.dart';
 import 'package:provider/provider.dart';
+import 'package:mama/src/feature/trackers/services/pdf_service.dart';
 import 'package:mama/src/data.dart';
 
 /// [MaterialContext] is an entry point to the material context.
@@ -25,9 +26,11 @@ class _MaterialContextState extends State<MaterialContext> {
     isLogModals: false,
     isLogPages: false,
   );
+  final GlobalKey<ScaffoldMessengerState> _messengerKey = GlobalKey<ScaffoldMessengerState>();
 
   @override
   void initState() {
+    PdfService.rootMessengerKey = _messengerKey;
     // router.routerDelegate.addListener(() {
     //   final String location =
     //       router.routerDelegate.currentConfiguration.last.matchedLocation;
@@ -42,6 +45,7 @@ class _MaterialContextState extends State<MaterialContext> {
 
     return Observer(builder: (_) {
       return MaterialApp.router(
+        scaffoldMessengerKey: _messengerKey,
         debugShowCheckedModeBanner: false,
         routerConfig: router,
         theme: settings.lightTheme,

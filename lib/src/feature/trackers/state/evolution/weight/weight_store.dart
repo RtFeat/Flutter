@@ -45,6 +45,10 @@ abstract class _WeightStore extends LearnMoreStore<EntityHistoryWeight>
   @observable
   GrowthGetWeightResponse? weightDetails;
 
+  // Добавляем флаг для отслеживания активного состояния
+  @observable
+  bool _isActive = true;
+
   @computed
   Current get current {
     if (weightDetails?.list?.currentWeight != null) {
@@ -141,13 +145,39 @@ abstract class _WeightStore extends LearnMoreStore<EntityHistoryWeight>
 
   @action
   Future<void> fetchWeightDetails() async {
-    isDetailsLoading = true;
+    // Проверяем, активен ли еще store
+    if (!_isActive) return;
+    
+    runInAction(() => isDetailsLoading = true);
+    
     try {
-      weightDetails = await restClient.growth.getGrowthWeight(childId: childId);
+      final response = await restClient.growth.getGrowthWeight(childId: childId);
+      
+      // Проверяем еще раз перед обновлением состояния
+      if (_isActive) {
+        runInAction(() {
+          weightDetails = response;
+        });
+      }
     } catch (e) {
-      print(e);
+      print('WeightStore fetchWeightDetails error: $e');
     } finally {
-      isDetailsLoading = false;
+      // Всегда обновляем состояние, но только если store еще активен
+      if (_isActive) {
+        runInAction(() => isDetailsLoading = false);
+      }
     }
+  }
+
+  // Метод для деактивации store при размонтировании виджета
+  @action
+  void deactivate() {
+    _isActive = false;
+  }
+
+  // Метод для реактивации store
+  @action
+  void activate() {
+    _isActive = true;
   }
 }

@@ -139,15 +139,45 @@ abstract class _GrowthStore extends LearnMoreStore<EntityHistoryHeight>
   @observable
   bool isDetailsLoading = false;
 
+  // Добавляем флаг для отслеживания активного состояния
+  @observable
+  bool _isActive = true;
+
   @action
   Future<void> fetchGrowthDetails() async {
-    isDetailsLoading = true;
+    // Проверяем, активен ли еще store
+    if (!_isActive) return;
+    
+    runInAction(() => isDetailsLoading = true);
+    
     try {
-      growthDetails = await restClient.growth.getGrowthHeight(childId: childId);
+      final response = await restClient.growth.getGrowthHeight(childId: childId);
+      
+      // Проверяем еще раз перед обновлением состояния
+      if (_isActive) {
+        runInAction(() {
+          growthDetails = response;
+        });
+      }
     } catch (e) {
-      print(e);
+      print('GrowthStore fetchGrowthDetails error: $e');
     } finally {
-      isDetailsLoading = false;
+      // Всегда обновляем состояние, но только если store еще активен
+      if (_isActive) {
+        runInAction(() => isDetailsLoading = false);
+      }
     }
+  }
+
+  // Метод для деактивации store при размонтировании виджета
+  @action
+  void deactivate() {
+    _isActive = false;
+  }
+
+  // Метод для реактивации store
+  @action
+  void activate() {
+    _isActive = true;
   }
 }

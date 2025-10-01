@@ -245,8 +245,8 @@ final GoRouter router = GoRouter(
                     name: AppViews.author,
                     builder: (context, state) => const AuthorsView()),
                 GoRoute(
-                  path: _Paths.favoriteArticles,
                   name: AppViews.favoriteArticles,
+                  path: _Paths.favoriteArticles,
                   builder: (context, state) => const FavoriteArticlesView(),
                 )
               ],
@@ -374,7 +374,19 @@ final GoRouter router = GoRouter(
                             apiClient: context.read<Dependencies>().apiClient,
                             restClient: context.read<Dependencies>().restClient,
                             faker: context.read<Dependencies>().faker,
-                          ))
+                          )),
+                  Provider(
+                      create: (context) => SleepTableStore(
+                            apiClient: context.read<Dependencies>().apiClient,
+                            restClient: context.read<Dependencies>().restClient,
+                            faker: context.read<Dependencies>().faker,
+                          )),
+                  Provider(
+                      create: (context) => CryTableStore(
+                            apiClient: context.read<Dependencies>().apiClient,
+                            restClient: context.read<Dependencies>().restClient,
+                            faker: context.read<Dependencies>().faker,
+                          )),
                 ],
                 child: child,
               );
@@ -404,13 +416,18 @@ final GoRouter router = GoRouter(
             ]),
         ShellRoute(
             builder: (context, state, child) {
-              return Provider(
-                  child: child,
-                  create: (context) {
-                    return SleepStore(
+              return MultiProvider(
+                providers: [
+                  Provider(
+                    create: (context) => SleepTableStore(
+                      apiClient: context.read<Dependencies>().apiClient,
                       restClient: context.read<Dependencies>().restClient,
-                    );
-                  });
+                      faker: context.read<Dependencies>().faker,
+                    ),
+                  ),
+                ],
+                child: child,
+              );
             },
             routes: [
               GoRoute(
@@ -454,17 +471,26 @@ final GoRouter router = GoRouter(
             GoRoute(
               name: AppViews.addPumping,
               path: _Paths.addPumping,
-              builder: (context, state) => const AddPumpingScreen(),
+              builder: (context, state) {
+                final extra = state.extra;
+                return AddPumpingScreen(existing: extra);
+              },
             ),
             GoRoute(
               name: AppViews.addBottle,
               path: _Paths.addBottle,
-              builder: (context, state) => const AddBottleScreen(),
+              builder: (context, state) {
+                final extra = state.extra;
+                return AddBottleScreen(existing: extra);
+              },
             ),
             GoRoute(
               name: AppViews.addLure,
               path: _Paths.addLure,
-              builder: (context, state) => const AddLureScreen(),
+              builder: (context, state) {
+                final extra = state.extra;
+                return AddLureScreen(existing: extra);
+              },
             ),
           ],
         ),
@@ -656,9 +682,11 @@ final GoRouter router = GoRouter(
         builder: (context, state) {
           final Map? extra = state.extra as Map?;
           final String? path = extra?['path'] as String?;
+          final String? title = extra?['title'] as String?;
 
           return PdfView(
             path: path ?? '',
+            title: title,
           );
         }),
     GoRoute(

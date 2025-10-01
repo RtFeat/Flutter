@@ -30,6 +30,7 @@ dependencies:
   # -- data -- #
   json_annotation: ^4.9.0
   faker_dart: ^0.2.2
+  uuid: ^4.4.0
 
   # -- networking -- #
   dio: ^5.3.3
@@ -181,4 +182,4 @@ icons_launcher:
       enable: true
 dependency_overrides:
   skit:
-    path: /Users/nikondrat/Documents/work/projects/apps/skit
+    path: ../skit

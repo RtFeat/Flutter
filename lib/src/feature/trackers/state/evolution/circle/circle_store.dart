@@ -139,15 +139,45 @@ abstract class _CircleStore extends LearnMoreStore<EntityHistoryCircle>
   @observable
   bool isDetailsLoading = false;
 
+  // Добавляем флаг для отслеживания активного состояния
+  @observable
+  bool _isActive = true;
+
   @action
   Future<void> fetchCircleDetails() async {
-    isDetailsLoading = true;
+    // Проверяем, активен ли еще store
+    if (!_isActive) return;
+    
+    runInAction(() => isDetailsLoading = true);
+    
     try {
-      circleDetails = await restClient.growth.getGrowthCircle(childId: childId);
+      final response = await restClient.growth.getGrowthCircle(childId: childId);
+      
+      // Проверяем еще раз перед обновлением состояния
+      if (_isActive) {
+        runInAction(() {
+          circleDetails = response;
+        });
+      }
     } catch (e) {
-      print(e);
+      print('CircleStore fetchCircleDetails error: $e');
     } finally {
-      isDetailsLoading = false;
+      // Всегда обновляем состояние, но только если store еще активен
+      if (_isActive) {
+        runInAction(() => isDetailsLoading = false);
+      }
     }
+  }
+
+  // Метод для деактивации store при размонтировании виджета
+  @action
+  void deactivate() {
+    _isActive = false;
+  }
+
+  // Метод для реактивации store
+  @action
+  void activate() {
+    _isActive = true;
   }
 }

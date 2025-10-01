@@ -132,6 +132,14 @@ infoManuallyContainerCancellSleeping:
   title: Сон отменен
   text1: Отмененный сон не будет сохранен.
   text2: "Чтобы продолжить отмененный сон, нажмите на кнопку:"
+infoManuallyContainerSaveCrying:
+  title: Cохранено
+  text1: Плач сохранен.
+  text2: "Если нужно продолжить этот плач, нажмите на кнопку:"
+infoManuallyContainerCancellCrying:
+  title: Плач отменен
+  text1: Отмененный плач не будет сохранен.
+  text2: "Чтобы продолжить отмененный плач, нажмите на кнопку:"
 
 helperPlayButtonFeed: Добавьте кормление\n
 helperPlayButtonCry: Добавьте плач\n
@@ -142,6 +150,7 @@ helperPlayButtonText:
 
 currentEditTrackFeedingTitle: Текущее кормление
 currentEditTrackSleepingTitle: Малыш спит
+currentEditTrackCryingTitle: Малыш плачет
 currentEditTrackStart: Начало
 currentEditTrackFinish: Завершение
 currentEditTrackAll: Всего
@@ -155,6 +164,8 @@ currentEditTrackCountTextTitleSleep: Счетчик будет добавлят�
 currentEditTrackCountTextSleep: Подтвердите окончание сна или отмените его
 currentEditTrackCountTextFeed: Подтвердите окончание кормления или отмените его
 currentEditTrackCountTextTitleFeed: Счетчик запущен
+currentEditTrackCountTextTitleCry: Счетчик плача запущен
+currentEditTrackCountTextCry: Подтвердите окончание плача или отмените его
 
 findOutMoreTextTemp: Здесь вы можете фиксировать температуру малыша и отслеживать ее изменение.\n\nУзнайте, от чего может подниматься температура ребенка, в Центре Знаний
 
@@ -173,6 +184,8 @@ findOutMoreTextHeight: Здесь вы можете следить за рост
 findOutMoreTextHead: Здесь вы можете следить за изменениями окружности головы своего ребенка и контролировать его развитие, сравнивая с нормативами Всемирной Организации Здравоохранения.\n\nУзнайте больше про эти нормативы и научитесь правильно измерять окружность головы в нашем Центре Знаний
 
 findOutMoreTextBrist: Здесь вы можете отслеживать, как проходит кормление грудью.\n\nУзнайте больше про процесс грудного вскармливания в нашем Центре Знаний
+
+findOutMoreTextBreast: Здесь вы можете отслеживать, как проходит кормление грудью.\n\nУзнайте больше про процесс грудного вскармливания в нашем Центре Знаний
 
 findOutMoreTextPumping: Здесь вы можете отмечать процесс сцеживания и следить за изменениями количества молока.\n\nУзнайте больше про сцеживание грудного молока в нашем Центре Знаний
 
@@ -333,8 +346,8 @@ report: Сводка
 feedTableTitles:
   title1: Дата
   title2: Время ГВ
-  title3: Всего жидкости, мл
-  title4: Всего прикорма, г
+  title3: "Всего жидкости, мл"
+  title4: "Всего прикорма, г"
 
 evolution:
   attention: Обратите внимание
